@@ -1,0 +1,224 @@
+# Agent Creation Workflow Template
+# Purpose: Standardized workflow for creating new BMad agents that integrate seamlessly with existing ecosystem
+# Version: 1.0
+# Author: Agent-Builder system
+
+template:
+  name: agent-creation-workflow
+  version: '1.0'
+  description: 'Standardized workflow for creating new BMad agents following ecosystem patterns'
+
+# Discovery Phase - Understanding Requirements
+discovery:
+  type: interactive_requirements_gathering
+  purpose: 'Understand what agent is needed and why it should exist'
+
+  required_inputs:
+    agent_purpose:
+      type: string
+      required: true
+      description: 'What specific problem does this agent solve?'
+      prompt: 'What specific problem or capability gap does this new agent need to address?'
+
+    target_capabilities:
+      type: array
+      required: true
+      description: 'What specific capabilities should this agent have?'
+      prompt: 'What specific tasks and capabilities should this agent be able to perform?'
+
+    integration_requirements:
+      type: object
+      required: true
+      description: 'How should this agent integrate with existing BMad ecosystem?'
+      fields:
+        - existing_agent_interactions: 'Which existing agents will this work with?'
+        - workflow_integration: 'Where does this fit in current workflows?'
+        - artifact_inputs: 'What artifacts does it consume?'
+        - artifact_outputs: 'What artifacts does it produce?'
+
+    success_criteria:
+      type: array
+      required: true
+      description: 'How will we know this agent is successful?'
+      prompt: 'What are the measurable success criteria for this agent?'
+
+  ecosystem_fit_analysis:
+    purpose: 'Analyze how new agent fits into current BMad ecosystem'
+    reference_files:
+      - 'docs/architecture/tech-stack.md' # Current agent ecosystem overview
+      - 'disco-docs/SPARCxBMAD-Framework-Overview.md' # Framework roles and relationships
+
+    analysis_points:
+      - role_uniqueness: 'Does this agent provide unique value vs existing agents?'
+      - workflow_enhancement: 'How does this enhance existing workflows?'
+      - team_assignment: 'Which team (Planning/Execution/Meta) does this belong to?'
+      - integration_complexity: 'What are the integration challenges?'
+
+  approval_gate:
+    type: user_confirmation
+    prompt: 'Based on the requirements and ecosystem analysis, should we proceed with creating this agent?'
+    options: ['proceed', 'revise_requirements', 'cancel']
+
+# Research Phase - Deep Investigation
+research:
+  type: comprehensive_research
+  purpose: 'Research capabilities, patterns, and implementation approaches'
+
+  research_areas:
+    similar_implementations:
+      type: web_research
+      queries:
+        - 'AI agent frameworks similar to BMad'
+        - 'Specialized AI agents for [agent_domain]'
+        - '[specific_capability] AI agent implementations'
+      focus: 'Implementation patterns and best practices'
+
+    bmad_patterns:
+      type: file_analysis
+      files:
+        - '.bmad-core/agents/bmad-orchestrator.md' # Reference implementation pattern
+        - 'docs/architecture/tech-stack.md' # Current ecosystem patterns
+        - 'opencode.jsonc' # Current agent configurations
+      focus: 'Existing patterns for permissions, tools, and structure'
+
+    opencode_integration:
+      type: documentation_research
+      areas:
+        - 'OpenCode agent definition standards'
+        - 'Tool permission patterns'
+        - 'Mode configuration options'
+      focus: 'Technical integration requirements'
+
+    tool_requirements:
+      type: capability_analysis
+      process: 'Map required capabilities to specific OpenCode tools'
+      considerations:
+        - 'Minimum required tools for functionality'
+        - 'Permission levels (allow/ask/deny)'
+        - 'Security implications of tool access'
+
+  research_output:
+    type: structured_document
+    sections:
+      - findings_summary: 'Key research findings and insights'
+      - implementation_approach: 'Recommended implementation strategy'
+      - tool_requirements: 'Required tools and permissions with justification'
+      - integration_patterns: 'How to integrate with existing agents'
+      - risk_assessment: 'Potential challenges and mitigation strategies'
+
+# Specification Phase - Detailed Design
+specification:
+  type: detailed_agent_design
+  purpose: 'Create comprehensive agent specification following BMad patterns'
+
+  spec_sections:
+    agent_identity:
+      name: 'Agent name following BMad naming convention'
+      id: 'Unique identifier (kebab-case)'
+      title: 'Human-readable title'
+      description: 'Clear description of agent purpose and capabilities'
+
+    technical_config:
+      mode: 'Agent mode (all/subagent/primary)'
+      model: 'Recommended AI model for this agent'
+      tools: 'Required OpenCode tools mapping'
+      permissions: 'Permission levels for each tool'
+
+    workflow_integration:
+      commands: 'Available commands and workflows'
+      dependencies: 'Required templates, checklists, and data files'
+      artifacts: 'Input and output artifact specifications'
+      team_assignment: 'Which parallel execution team this belongs to'
+
+    behavioral_spec:
+      persona: 'Agent personality and interaction style'
+      core_principles: 'Guiding principles for agent behavior'
+      activation_instructions: 'How agent should initialize and operate'
+
+    quality_requirements:
+      integration_tests: 'How to validate integration with existing system'
+      performance_criteria: 'Expected performance characteristics'
+      security_considerations: 'Security implications and safeguards'
+
+# Generation Phase - File Creation
+generation:
+  type: file_creation
+  purpose: 'Generate actual agent implementation files'
+
+  files_to_create:
+    opencode_config_entry:
+      file: 'opencode.jsonc'
+      action: 'add_agent_entry'
+      template: 'Follow existing agent patterns in opencode.jsonc'
+      validation: 'Ensure JSON syntax and consistent formatting'
+
+    agent_prompt_file:
+      file: '.bmad-core/agents/{agent-id}.md'
+      template: 'Follow bmad-orchestrator.md structure and format'
+      sections:
+        - 'Powered by BMAD™ Core comment'
+        - 'Agent title and activation notice'
+        - 'Complete YAML configuration block'
+        - 'All required sections from specification'
+
+    supporting_files:
+      templates: 'Create any required template files'
+      checklists: 'Create any required checklist files'
+      documentation: 'Update relevant documentation files'
+
+  generation_standards:
+    code_style: 'Follow existing code formatting in the project'
+    naming_conventions: 'Use established BMad naming patterns'
+    file_structure: 'Match existing file organization'
+    comments: 'Include appropriate inline documentation'
+
+# Validation Phase - Quality Assurance
+validation:
+  type: comprehensive_qa
+  purpose: 'Validate agent against QA checklist and integration requirements'
+
+  validation_checklist:
+    checklist_file: 'ab-qa-checklist.md'
+    automated_checks:
+      - 'JSON syntax validation for opencode.jsonc'
+      - 'YAML syntax validation for agent configuration'
+      - 'File permission and accessibility checks'
+
+    manual_validation:
+      - 'Specification completeness review'
+      - 'BMad ecosystem integration verification'
+      - 'Security and permission appropriateness'
+      - 'Documentation quality assessment'
+
+  integration_testing:
+    ecosystem_compatibility: 'Test agent loads and functions with existing system'
+    workflow_integration: 'Verify agent integrates with intended workflows'
+    artifact_flow: 'Validate input/output artifact handling'
+
+  success_criteria:
+    all_checklist_items: 'All QA checklist items must pass'
+    integration_tests: 'All integration tests must pass'
+    documentation_complete: 'All documentation must be complete and accurate'
+
+  deliverables:
+    validated_agent: 'Fully functional agent ready for deployment'
+    integration_report: 'Documentation of how agent fits into ecosystem'
+    user_guide: 'Instructions for using the new agent'
+
+# Workflow Execution Control
+execution_flow:
+  sequential_phases: true
+  approval_gates:
+    - after_discovery: 'User must approve before research'
+    - after_research: 'User must approve before specification'
+    - after_specification: 'User must approve before generation'
+    - after_generation: 'User must approve before validation'
+
+  rollback_support:
+    enabled: true
+    checkpoints: ['discovery', 'research', 'specification', 'generation']
+
+  documentation_requirements:
+    log_all_decisions: true
+    track_changes: true
+    maintain_audit_trail: true
